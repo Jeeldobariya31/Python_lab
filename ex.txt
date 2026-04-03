@@ -1,0 +1,196 @@
+# ==============================
+# 1) Handle ZeroDivisionError, ValueError, TypeError
+# ==============================
+
+try:
+    a = int(input("Enter first number: "))
+    b = int(input("Enter second number: "))
+    result = a / b
+    print("Result:", result)
+
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero")
+
+except ValueError:
+    print("Error: Invalid input (must be integer)")
+
+except TypeError:
+    print("Error: Type mismatch")
+
+
+# Single except block
+try:
+    a = int(input("Enter number: "))
+    b = int(input("Enter number: "))
+    print(a / b)
+except (ZeroDivisionError, ValueError, TypeError) as e:
+    print("Error occurred:", e)
+
+
+# ==============================
+# 2) Handle IndexError and KeyError
+# ==============================
+
+try:
+    lst = [10, 20, 30]
+    print(lst[5])  # IndexError
+
+    d = {"a": 1, "b": 2}
+    print(d["c"])  # KeyError
+
+except IndexError:
+    print("Error: Index out of range")
+
+except KeyError:
+    print("Error: Key not found")
+
+
+# ==============================
+# 3) Handle FileNotFoundError and ModuleNotFoundError
+# ==============================
+
+try:
+    f = open("test.txt", "r")
+    import non_existing_module
+
+except FileNotFoundError:
+    print("Error: File not found")
+
+except ModuleNotFoundError:
+    print("Error: Module not found")
+
+
+# ==============================
+# 4) Handle all exceptions in single block
+# ==============================
+
+try:
+    a = int(input("Enter number: "))
+    b = int(input("Enter number: "))
+    print(a / b)
+
+except Exception as e:
+    print("Standard Error:", e)
+
+
+# ==============================
+# 5) Demonstrate else and finally
+# ==============================
+
+try:
+    a = int(input("Enter number: "))
+    b = int(input("Enter number: "))
+    result = a / b
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+else:
+    print("Division result:", result)
+
+finally:
+    print("Execution completed")
+
+
+# ==============================
+# 6) UDF divide(a,b) with ZeroDivisionError
+# ==============================
+
+def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "Error: Division by zero"
+
+print("Divide Function:", divide(10, 2))
+print("Divide Function:", divide(10, 0))
+
+
+# ==============================
+# 7) Item price with ValueError if negative
+# ==============================
+
+try:
+    prices = [float(x) for x in input("Enter item prices separated by space: ").split()]
+    
+    total = 0
+    for p in prices:
+        if p < 0:
+            raise ValueError("Price cannot be negative")
+        total += p
+
+    print("Total Bill:", total)
+
+except ValueError as e:
+    print("Error:", e)
+
+
+# ==============================
+# 8) Convert grades using list comprehension
+# ==============================
+
+try:
+    grades = input("Enter grades separated by commas: ")
+    grade_list = [int(g.strip()) for g in grades.split(",")]
+    print("Grades:", grade_list)
+
+except ValueError:
+    print("Error: Invalid grade value")
+
+
+# ==============================
+# 9) Accept 5 subject marks using assert
+# ==============================
+
+try:
+    marks = []
+
+    for i in range(5):
+        m = int(input("Enter marks: "))
+        assert 0 <= m <= 100, "Marks should be between 0 and 100"
+        marks.append(m)
+
+    print("Marks:", marks)
+
+except AssertionError as e:
+    print("AssertionError:", e)
+
+
+# ==============================
+# 10) Password validation using custom exception
+# ==============================
+
+class WeakPasswordError(Exception):
+    pass
+
+try:
+    password = input("Enter password: ")
+
+    if len(password) < 8 or not any(ch.isdigit() for ch in password):
+        raise WeakPasswordError("Weak Password")
+
+    print("Correct")
+
+except WeakPasswordError as e:
+    print("Error:", e)
+
+
+# ==============================
+# 11) Custom Exception NegativeNumberError
+# ==============================
+
+import math
+
+class NegativeNumberError(Exception):
+    pass
+
+try:
+    num = float(input("Enter number: "))
+
+    if num < 0:
+        raise NegativeNumberError("Cannot calculate the square root of a negative number")
+
+    print("Square root:", math.sqrt(num))
+
+except NegativeNumberError as e:
+    print("Error:", e)
